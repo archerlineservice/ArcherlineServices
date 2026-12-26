@@ -134,7 +134,15 @@
       section { padding: 60px 0; }
     }
   .brand{display:inline-flex;align-items:center;}.brand-logo{height:52px;width:auto;display:block;}
+
+.scroll-aim{--aim-p:0;margin-top:3rem;display:flex;flex-direction:column;align-items:center;gap:.65rem;color:var(--muted,#a6a69d);}
+.scroll-aim__label{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;}
+.scroll-aim__track{position:relative;width:min(520px,86vw);height:36px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08);}
+.scroll-aim__arrow{width:128px;color:var(--accent,#a8d5ba);transform:translateX(calc((var(--aim-p) - 0.5) * -280px)) scale(calc(.92 + var(--aim-p) * .14));filter:drop-shadow(0 0 calc(var(--aim-p) * 14px) rgba(168,213,186,.45));transition:transform .12s ease-out,filter .2s ease-out;will-change:transform;}
+@supports (animation-timeline: scroll()){.scroll-aim__arrow{animation:aim-center linear both;animation-timeline:scroll(root);animation-range:0px 420px;}@keyframes aim-center{from{transform:translateX(-140px) scale(.92);}to{transform:translateX(0) scale(1.06);}}}
+@media (prefers-reduced-motion: reduce){.scroll-aim__arrow{animation:none!important;transform:none!important;}}
 </style>
+
 </head>
 <body>
 
@@ -171,7 +179,18 @@
           <span>Reliable delivery</span>
         </div>
       </div>
-    </section>
+    
+<div class="scroll-aim" aria-hidden="true">
+  <span class="scroll-aim__label">SCROLL</span>
+  <div class="scroll-aim__track">
+    <svg class="scroll-aim__arrow" viewBox="0 0 120 24" fill="none">
+      <line x1="4" y1="12" x2="104" y2="12" stroke="currentColor" stroke-width="1.5" />
+      <polyline points="94,4 108,12 94,20" stroke="currentColor" stroke-width="1.5" fill="none" />
+    </svg>
+  </div>
+</div>
+
+</section>
 
     <!-- About -->
     <section id="about">
@@ -276,5 +295,6 @@
     </div>
   </footer>
 
+<script>(()=>{const a=document.querySelector('.scroll-aim');if(!a||CSS.supports('animation-timeline: scroll()'))return;const u=()=>a.style.setProperty('--aim-p',Math.min(1,Math.max(0,window.scrollY/420)).toFixed(3));addEventListener('scroll',u,{passive:true});u();})();</script>
 </body>
 </html>
