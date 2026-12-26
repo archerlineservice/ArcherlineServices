@@ -147,12 +147,67 @@
 .hero__video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none;}
 .hero__scrim{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(12,16,22,.78) 0%,rgba(12,16,22,.68) 55%,rgba(12,16,22,.90) 100%);pointer-events:none;}
 .hero__content{position:relative;z-index:2;}
+
+/* Splash Screen / Logo Intro */
+#preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: radial-gradient(circle at 50% 45%, #1c2224 0%, #0b0d0e 70%, #050606 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  transition: opacity 0.7s ease, visibility 0.7s ease;
+}
+#preloader.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+#preloader img {
+  width: 240px;
+  max-width: 65vw;
+  height: auto;
+  border-radius: 12px;
+  opacity: 0;
+  transform: scale(0.92);
+  mix-blend-mode: lighten;
+  animation: logoReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.preloader-bar {
+  width: 120px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 99px;
+  overflow: hidden;
+  opacity: 0;
+  animation: fadeInBar 0.4s ease 0.4s forwards;
+}
+.preloader-bar::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, #d4af37, transparent);
+  transform: translateX(-100%);
+  animation: shimmer 1.2s ease-in-out 0.4s infinite;
+}
+@keyframes logoReveal { to { opacity: 1; transform: scale(1); } }
+@keyframes fadeInBar { to { opacity: 1; } }
+@keyframes shimmer { to { transform: translateX(100%); } }
 </style>
 
 
 
 </head>
 <body>
+<!-- Logo Intro Preloader -->
+<div id="preloader" aria-hidden="true">
+  <img src="/Archerlinelogo.png" alt="Archerline Services" />
+  <div class="preloader-bar"></div>
+</div>
 
   <header>
     <div class="container nav">
@@ -308,5 +363,15 @@
   </footer>
 
 <script>(()=>{const a=document.querySelector('.scroll-aim');if(!a||CSS.supports('animation-timeline: scroll()'))return;const u=()=>a.style.setProperty('--aim-p',Math.min(1,Math.max(0,window.scrollY/420)).toFixed(3));addEventListener('scroll',u,{passive:true});u();})();</script>
+<script>
+  window.addEventListener("load", () => {
+    const preloader = document.getElementById("preloader");
+    if (!preloader) return;
+    setTimeout(() => {
+      preloader.classList.add("is-hidden");
+      setTimeout(() => preloader.remove(), 750);
+    }, 1500);
+  });
+</script>
 </body>
 </html>
