@@ -427,6 +427,141 @@
   .client-slot { border-right: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
   .client-slot:last-child { border-bottom: 0; }
 }
+
+/* func.media-style dark footer */
+.site-footer {
+  background: #141618;
+  color: #e6eaee;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 72px 32px 36px;
+}
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.footer-top {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  gap: 40px;
+  padding-bottom: 64px;
+}
+.footer-brand {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #d4af37;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+.footer-lead {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.35;
+  margin: 0 0 22px;
+  max-width: 300px;
+  color: #ffffff;
+}
+.footer-form input[type="email"] {
+  width: 100%;
+  max-width: 280px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+  color: #ffffff;
+  font-size: 0.95rem;
+  padding: 10px 0;
+  outline: none;
+}
+.footer-form input[type="email"]::placeholder {
+  color: rgba(255, 255, 255, 0.55);
+}
+.footer-form input[type="email"]:focus {
+  border-bottom-color: #d4af37;
+}
+.footer-sub-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.footer-sub-btn span { color: #d4af37; }
+.footer-col h3 {
+  margin: 0 0 18px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+.footer-col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.footer-col a {
+  color: rgba(255, 255, 255, 0.72);
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: color 0.18s ease;
+}
+.footer-col a:hover { color: #ffffff; }
+.footer-col .footer-email {
+  color: #d4af37;
+  font-weight: 600;
+}
+.footer-cta-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 24px 0 36px;
+}
+.footer-huge {
+  font-size: clamp(2.8rem, 7.5vw, 6.2rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+  color: #dbe4f0;
+  margin: 0;
+}
+.footer-project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #ffffff;
+  text-decoration: none;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+  white-space: nowrap;
+}
+.footer-project-link span { color: #d4af37; }
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.58);
+}
+@media (max-width: 900px) {
+  .footer-top { grid-template-columns: 1fr 1fr; }
+  .footer-cta-row { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 560px) {
+  .footer-top { grid-template-columns: 1fr; }
+}
 </style>
 
 
@@ -715,11 +850,64 @@
 
 </main>
 
-  <footer>
-    <div class="container">
-      &copy; 2026 Archerline Services. All rights reserved.
+  <footer class="site-footer" id="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">Archerline Services</div>
+        <p class="footer-lead">Get our latest industry trends &amp; insights into digital marketing.</p>
+        <form class="footer-form" action="mailto:hello@archerlineservices.ca" method="post" enctype="text/plain">
+          <input type="email" name="email" placeholder="your@email.com" required aria-label="Email address" />
+          <br />
+          <button type="submit" class="footer-sub-btn">Subscribe <span>&#8599;</span></button>
+        </form>
+      </div>
+
+      <div class="footer-col">
+        <h3>Services</h3>
+        <ul>
+          <li><a href="#services">Digital Strategy</a></li>
+          <li><a href="#services">Branding &amp; Design</a></li>
+          <li><a href="#services">Websites &amp; Apps</a></li>
+          <li><a href="#services">Content Creation</a></li>
+          <li><a href="#services">Social Media</a></li>
+          <li><a href="#services">Marketing Campaigns</a></li>
+          <li><a href="#services">SEO &amp; Paid Ads</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="#portfolio">Our Work</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#contact">Get a Proposal</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Connect</h3>
+        <ul>
+          <li><a class="footer-email" href="mailto:hello@archerlineservices.ca">hello@archerlineservices.ca</a></li>
+          <li><a href="tel:+14377556371">+1 (437) 755-6371</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+          <li><a href="https://www.instagram.com/archerlineservices?cnvx=N2drNjVydTB5Z3dp&utm_source=qr" target="_blank" rel="noopener">Instagram</a></li>
+        </ul>
+      </div>
     </div>
-  </footer>
+
+    <div class="footer-cta-row">
+      <h2 class="footer-huge">Get in contact</h2>
+      <a href="#contact" class="footer-project-link">Start a project <span>&#8599;</span></a>
+    </div>
+
+    <div class="footer-bottom">
+      <div>&copy; 2026 Archerline Services | All rights reserved</div>
+      <div>Serving Toronto, the GTA &amp; Across Canada</div>
+    </div>
+  </div>
+</footer>
 
 <script>(()=>{const a=document.querySelector('.scroll-aim');if(!a||CSS.supports('animation-timeline: scroll()'))return;const u=()=>a.style.setProperty('--aim-p',Math.min(1,Math.max(0,window.scrollY/420)).toFixed(3));addEventListener('scroll',u,{passive:true});u();})();</script>
 <script>
