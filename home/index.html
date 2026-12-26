@@ -568,6 +568,152 @@
   width: auto;
   display: block;
 }
+
+/* Unique 3-slide vertical showcase (Archerline Services) */
+.al-showcase {
+  position: relative;
+  height: 100vh;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+  background: #0b0d0e;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.al-showcase::-webkit-scrollbar { width: 0; height: 0; }
+
+.al-slide {
+  position: relative;
+  height: 100vh;
+  min-height: 560px;
+  scroll-snap-align: start;
+  display: flex;
+  align-items: center;
+  padding: 0 8vw;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+}
+.al-slide::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(11, 13, 14, 0.9) 0%, rgba(11, 13, 14, 0.58) 55%, rgba(11, 13, 14, 0.45) 100%);
+  z-index: 1;
+}
+
+/* Unique background textures (swap url(...) with your own photos anytime) */
+.al-slide--1 {
+  background-image:
+    radial-gradient(circle at 78% 35%, rgba(212, 175, 55, 0.22), transparent 48%),
+    linear-gradient(135deg, #0b0d0e 0%, #15191d 55%, #0f1214 100%);
+}
+.al-slide--2 {
+  background-image:
+    radial-gradient(circle at 75% 60%, rgba(212, 175, 55, 0.16), transparent 50%),
+    repeating-linear-gradient(45deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 28px),
+    linear-gradient(145deg, #101215 0%, #1b1e22 60%, #0b0d0e 100%);
+}
+.al-slide--3 {
+  background-image:
+    radial-gradient(circle at 82% 28%, rgba(212, 175, 55, 0.2), transparent 45%),
+    linear-gradient(160deg, #0b0d0e 0%, #14181b 50%, #1e1c16 100%);
+}
+
+.al-slide-content {
+  position: relative;
+  z-index: 2;
+  max-width: 720px;
+}
+.al-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+  margin-bottom: 18px;
+}
+.al-eyebrow::before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: #d4af37;
+}
+.al-slide h2 {
+  margin: 0 0 18px;
+  font-size: clamp(2.4rem, 5.2vw, 4.4rem);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+}
+.al-slide h2 .gold { color: #d4af37; }
+.al-slide p {
+  margin: 0 0 28px;
+  max-width: 540px;
+  font-size: 1.08rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.76);
+}
+.al-slide-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+}
+.al-slide-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border: 1px solid #d4af37;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.al-slide-link:hover {
+  background: #d4af37;
+  color: #0b0d0e;
+}
+.al-slide-num {
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  color: #d4af37;
+}
+
+/* Right-edge 3-dot vertical indicator (matches your screenshot) */
+.al-dots {
+  position: sticky;
+  top: 50%;
+  transform: translateY(-50%);
+  float: right;
+  margin-right: 26px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.al-dot {
+  width: 6px;
+  height: 14px;
+  border-radius: 2px;
+  border: 0;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.al-dot.is-active {
+  background: #d4af37;
+  transform: scaleY(1.25);
+}
+@media (max-width: 768px) {
+  .al-slide { padding: 0 24px; }
+  .al-dots { margin-right: 12px; }
+}
 </style>
 
 
@@ -707,6 +853,51 @@
 </div>
 
 </section>
+
+<section class="al-showcase" id="showcase" aria-label="Archerline Services highlights">
+  <div class="al-dots" aria-label="Slide navigation">
+    <button type="button" class="al-dot is-active" data-target="slide1" aria-label="Slide 1"></button>
+    <button type="button" class="al-dot" data-target="slide2" aria-label="Slide 2"></button>
+    <button type="button" class="al-dot" data-target="slide3" aria-label="Slide 3"></button>
+  </div>
+
+  <div class="al-slide al-slide--1" id="slide1">
+    <div class="al-slide-content">
+      <div class="al-eyebrow">Strategy &amp; Positioning</div>
+      <h2>Where ambition finds its direction<span class="gold">.</span></h2>
+      <p>Clear roadmaps, sharp messaging, and conversion-focused funnels tailored for growing businesses across the GTA and Canada.</p>
+      <div class="al-slide-meta">
+        <a href="#services" class="al-slide-link">Explore Services &rarr;</a>
+        <span class="al-slide-num">/01</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="al-slide al-slide--2" id="slide2">
+    <div class="al-slide-content">
+      <div class="al-eyebrow">Branding &amp; Creative</div>
+      <h2>Shaping brands built to stand out<span class="gold">.</span></h2>
+      <p>Distinctive identity systems, packaging, motion, and high-impact content designed for modern audiences.</p>
+      <div class="al-slide-meta">
+        <a href="#portfolio" class="al-slide-link">View Our Work &rarr;</a>
+        <span class="al-slide-num">/02</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="al-slide al-slide--3" id="slide3">
+    <div class="al-slide-content">
+      <div class="al-eyebrow">Growth &amp; Performance</div>
+      <h2>Campaigns built for real momentum<span class="gold">.</span></h2>
+      <p>Paid media, SEO, and multi-channel execution focused on measurable leads and lasting customer growth.</p>
+      <div class="al-slide-meta">
+        <a href="#contact" class="al-slide-link">Start a Project &rarr;</a>
+        <span class="al-slide-num">/03</span>
+      </div>
+    </div>
+  </div>
+</section>
+
 
     <!-- About -->
     <section id="about">
@@ -948,6 +1139,34 @@
         btn.setAttribute("aria-expanded", "false");
       });
     });
+  })();
+</script>
+<script>
+  (() => {
+    const scroller = document.getElementById("showcase");
+    if (!scroller) return;
+    const dots = Array.from(scroller.querySelectorAll(".al-dot"));
+    const slides = dots.map((d) => document.getElementById(d.dataset.target)).filter(Boolean);
+
+    dots.forEach((dot) => {
+      dot.addEventListener("click", () => {
+        const target = document.getElementById(dot.dataset.target);
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            dots.forEach((d) => d.classList.toggle("is-active", d.dataset.target === id));
+          }
+        });
+      },
+      { root: scroller, threshold: 0.55 }
+    );
+    slides.forEach((s) => io.observe(s));
   })();
 </script>
 </body>
