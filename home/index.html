@@ -197,6 +197,57 @@
 @keyframes logoReveal { to { opacity: 1; transform: scale(1); } }
 @keyframes fadeInBar { to { opacity: 1; } }
 @keyframes shimmer { to { transform: translateX(100%); } }
+
+/* Mega-menu dropdown (func.media style) */
+.nav-item-mega { position: static; }
+.nav-mega-trigger {
+  background: none; border: 0; color: inherit; font: inherit;
+  cursor: pointer; display: inline-flex; align-items: center; gap: 6px; padding: 6px 0;
+}
+.nav-mega-trigger .arrow-box {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 14px; height: 14px; font-size: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 2px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.nav-item-mega.is-open .nav-mega-trigger .arrow-box {
+  transform: rotate(180deg); border-color: #d4af37; color: #d4af37;
+}
+.mega-panel {
+  position: fixed; top: 76px; left: 0; right: 0; z-index: 999;
+  background: #141618; border-top: 1px solid rgba(212, 175, 55, 0.45);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding: 44px 0 52px;
+  opacity: 0; visibility: hidden; transform: translateY(-8px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+.nav-item-mega.is-open .mega-panel {
+  opacity: 1; visibility: visible; transform: translateY(0);
+}
+.mega-inner {
+  max-width: 1200px; margin: 0 auto; padding: 0 32px;
+  display: grid; grid-template-columns: 220px 1fr; gap: 40px; align-items: start;
+}
+.mega-title { font-size: 1.65rem; font-weight: 700; color: #ffffff; letter-spacing: -0.02em; }
+.mega-grid { display: grid; grid-template-columns: repeat(2, minmax(220px, 1fr)); gap: 18px 48px; }
+.mega-link {
+  display: inline-flex; align-items: baseline; gap: 8px; font-size: 1.45rem;
+  font-weight: 600; color: rgba(255, 255, 255, 0.48); text-decoration: none;
+  transition: color 0.18s ease, transform 0.18s ease; position: relative;
+}
+.mega-link::before {
+  content: ""; width: 6px; height: 6px; border-radius: 1px; background: #d4af37;
+  opacity: 0; transform: scale(0.5); transition: opacity 0.18s ease, transform 0.18s ease; align-self: center;
+}
+.mega-link:hover { color: #ffffff; transform: translateX(4px); }
+.mega-link:hover::before { opacity: 1; transform: scale(1); }
+.mega-num { font-size: 0.72rem; font-weight: 500; color: rgba(212, 175, 55, 0.65); letter-spacing: 0.04em; }
+.mega-link:hover .mega-num { color: #d4af37; }
+@media (max-width: 768px) {
+  .mega-inner { grid-template-columns: 1fr; gap: 20px; }
+  .mega-grid { grid-template-columns: 1fr; }
+  .mega-link { font-size: 1.15rem; }
+}
 </style>
 
 
@@ -214,7 +265,25 @@
       <a href="#home" class="brand"><img src="/Archerlinelogo.png" alt="Archerline Services" class="brand-logo" /></a>
       <nav class="nav-links">
         <a href="#about">About</a>
-        <a href="#services">Services</a>
+        <div class="nav-item-mega" id="servicesMega">
+  <button type="button" class="nav-mega-trigger" aria-expanded="false" aria-controls="servicesPanel">
+    Services <span class="arrow-box">▾</span>
+  </button>
+  <div class="mega-panel" id="servicesPanel">
+    <div class="mega-inner">
+      <div class="mega-title">Services.</div>
+      <div class="mega-grid">
+        <a href="#services" class="mega-link">Digital Strategy <span class="mega-num">/01</span></a>
+        <a href="#services" class="mega-link">Social Media <span class="mega-num">/05</span></a>
+        <a href="#services" class="mega-link">Branding &amp; Design <span class="mega-num">/02</span></a>
+        <a href="#services" class="mega-link">Marketing Campaigns <span class="mega-num">/06</span></a>
+        <a href="#services" class="mega-link">Websites &amp; Apps <span class="mega-num">/03</span></a>
+        <a href="#services" class="mega-link">SEO &amp; Paid Ads <span class="mega-num">/07</span></a>
+        <a href="#services" class="mega-link">Content Creation <span class="mega-num">/04</span></a>
+      </div>
+    </div>
+  </div>
+</div>
         <a href="#pricing">Pricing</a>
         <a href="#portfolio">Portfolio</a>
         <a href="#contact">Contact</a>
@@ -372,6 +441,30 @@
       setTimeout(() => preloader.remove(), 750);
     }, 1500);
   });
+</script>
+<script>
+  (() => {
+    const mega = document.getElementById("servicesMega");
+    if (!mega) return;
+    const btn = mega.querySelector(".nav-mega-trigger");
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const open = mega.classList.toggle("is-open");
+      btn.setAttribute("aria-expanded", String(open));
+    });
+    document.addEventListener("click", (e) => {
+      if (!mega.contains(e.target)) {
+        mega.classList.remove("is-open");
+        btn.setAttribute("aria-expanded", "false");
+      }
+    });
+    mega.querySelectorAll(".mega-link").forEach((link) => {
+      link.addEventListener("click", () => {
+        mega.classList.remove("is-open");
+        btn.setAttribute("aria-expanded", "false");
+      });
+    });
+  })();
 </script>
 </body>
 </html>
