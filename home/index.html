@@ -746,6 +746,86 @@
     gap: 28px;
   }
 }
+
+/* Archerline 3-slide showcase + Slide 01 right-side video */
+.al-showcase {
+  position: relative;
+  height: 100vh;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+  background: #0b0d0e;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.al-showcase::-webkit-scrollbar { width: 0; height: 0; }
+.al-slide {
+  position: relative;
+  min-height: 100vh;
+  scroll-snap-align: start;
+  display: flex;
+  align-items: center;
+  padding: 64px 7vw;
+  overflow: hidden;
+  background: radial-gradient(circle at 78% 35%, rgba(212, 175, 55, 0.16), transparent 48%), #0b0d0e;
+}
+.al-slide--1 {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: 44px;
+}
+.al-slide-content { position: relative; z-index: 2; max-width: 680px; }
+.al-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+  margin-bottom: 16px;
+}
+.al-eyebrow::before { content: ""; width: 28px; height: 1px; background: #d4af37; }
+.al-slide h2 {
+  margin: 0 0 16px;
+  font-size: clamp(2.3rem, 4.8vw, 4.2rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+}
+.al-slide h2 .gold { color: #d4af37; }
+.al-slide p { margin: 0 0 24px; max-width: 540px; color: rgba(255, 255, 255, 0.76); line-height: 1.6; }
+.al-slide-meta { display: inline-flex; align-items: center; gap: 18px; }
+.al-slide-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border: 1px solid #d4af37;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+}
+.al-slide-link:hover { background: #d4af37; color: #0b0d0e; }
+.al-slide-num { color: #d4af37; font-size: 0.85rem; letter-spacing: 0.08em; }
+.al-slide-media {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(212, 175, 55, 0.55);
+  background: #141618;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+.al-slide-media video { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 900px) {
+  .al-slide--1 { grid-template-columns: 1fr; }
+}
+
 </style>
 
 
@@ -1079,7 +1159,47 @@
 
 </main>
 
-  <footer class="site-footer" id="footer">
+  <section class="al-showcase" id="showcase" aria-label="Archerline Services highlights">
+  <div class="al-slide al-slide--1" id="slide1">
+    <div class="al-slide-content">
+      <div class="al-eyebrow">Strategy &amp; Positioning</div>
+      <h2>Where ambition finds its direction<span class="gold">.</span></h2>
+      <p>Clear roadmaps, sharp messaging, and conversion-focused funnels tailored for growing businesses across the GTA and Canada.</p>
+      <div class="al-slide-meta">
+        <a href="#services" class="al-slide-link">Explore Services &rarr;</a>
+        <span class="al-slide-num">/01</span>
+      </div>
+    </div>
+    <div class="al-slide-media">
+      <video autoplay muted loop playsinline preload="metadata">
+        <source src="/slide1-bg.mp4" type="video/mp4" />
+      </video>
+    </div>
+  </div>
+  <div class="al-slide" id="slide2">
+    <div class="al-slide-content">
+      <div class="al-eyebrow">Branding &amp; Creative</div>
+      <h2>Shaping brands built to stand out<span class="gold">.</span></h2>
+      <p>Distinctive identity systems, packaging, motion, and high-impact content designed for modern audiences.</p>
+      <div class="al-slide-meta">
+        <a href="#portfolio" class="al-slide-link">View Our Work &rarr;</a>
+        <span class="al-slide-num">/02</span>
+      </div>
+    </div>
+  </div>
+  <div class="al-slide" id="slide3">
+    <div class="al-slide-content">
+      <div class="al-eyebrow">Growth &amp; Performance</div>
+      <h2>Campaigns built for real momentum<span class="gold">.</span></h2>
+      <p>Paid media, SEO, and multi-channel execution focused on measurable leads and lasting customer growth.</p>
+      <div class="al-slide-meta">
+        <a href="#contact" class="al-slide-link">Start a Project &rarr;</a>
+        <span class="al-slide-num">/03</span>
+      </div>
+    </div>
+  </div>
+</section>
+<footer class="site-footer" id="footer">
   <div class="footer-inner">
     <div class="footer-top">
       <div>
