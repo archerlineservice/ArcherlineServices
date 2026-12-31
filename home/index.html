@@ -116,6 +116,11 @@
           title.textContent = plan;
           price.textContent = button.dataset.price;
           audience.textContent = button.dataset.audience;
+          features.replaceChildren(...button.dataset.features.split('|').map((item) => {
+            const li = document.createElement('li');
+            li.textContent = item;
+            return li;
+          }));
           enquire.href = '#contact';
           dialog.showModal();
         });
