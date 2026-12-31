@@ -43,8 +43,24 @@
         <div class="grid">
           <label class="field">Currency<select id="currency"><option value="CAD">CAD · Canadian dollar</option><option value="USD">USD · US dollar</option><option value="EUR">EUR · Euro</option><option value="GBP">GBP · Pound sterling</option><option value="AUD">AUD · Australian dollar</option></select></label>
           <label class="field">GST/HST number <span style="font-weight:450;color:#74776f">(optional)</span><input id="tax-id" placeholder="Add only if applicable"></label>
-          <label class="field full">Scope or project notes<textarea id="scope" placeholder="Summarise the requested work, deliverables or project scope."></textarea></label>
-          <label class="field full">Terms<textarea id="terms">Project scope, timing and payment arrangements will be confirmed in writing before work begins. Advertising spend and third-party costs are separate unless listed above.</textarea></label>
+          <label class="field full">Scope, deliverables and project notes<textarea id="scope" rows="4" placeholder="Describe the agreed services, deliverables, channels, schedule, client responsibilities, assumptions and exclusions. Include enough detail for the client to understand what is covered."></textarea></label>
+          <label class="field full">Terms<textarea id="terms" rows="12">Scope and approval: This document covers only the services, deliverables, quantities and rates listed above. Any change in scope or additional work will be discussed and quoted separately, then approved before it is carried out. Work begins after the scope, schedule and payment arrangements are confirmed in writing.
+
+Payment: Monthly subscriptions are paid in advance. For one-time projects, the payment schedule is the one listed on this document or confirmed in writing.
+
+Cancellation: No long-term contract is required for monthly services. Cancellation requires 30 days’ written notice.
+
+Revisions: One reasonable revision round is included per content item. Additional rounds or substantial changes beyond the approved direction may be quoted separately and require approval.
+
+Client materials and approvals: The client supplies accurate business information, brand assets, photos, videos, account access and approvals needed for the agreed work. Delays in materials or approvals may affect the schedule.
+
+Advertising and third-party costs: Advertising spend, paid software, third-party charges, major website development, professional photography and on-site filming are excluded unless listed as line items. Archerline will obtain approval before committing to additional costs.
+
+Community management: When included in the agreed scope, community management covers agreed hours and reasonable message volumes. It does not include 24/7 support.
+
+Currency and tax: Amounts are stated in the selected currency. Applicable taxes are shown separately where required. Published package prices are in CAD, before applicable HST.
+
+Dates: The validity date above applies to quotes. The payment due date above applies to invoices.</textarea></label>
         </div>
         <div class="button-row"><button class="button orange" id="print-document" type="button">Print / Save as PDF</button><button class="button secondary" id="clear-document" type="button">Clear draft</button></div>
         <p class="fine-print">To create a PDF, choose “Save as PDF” in the print window. This tool does not email documents, collect payments or keep a document archive.</p>
@@ -55,10 +71,10 @@
         <article class="paper" id="document-preview">
           <div class="doc-top"><div class="doc-brand"><img src="/Archerlinelogo.png" alt="Archerline Services"><div class="doc-company">Toronto, Ontario, Canada<br>+1 (437) 755-6371<br>archerlineservice@gmail.com<br>archerlineservices.com</div></div><div class="doc-meta"><span class="doc-type" id="p-type">Quote</span><h2 id="p-title">Quote</h2><p><strong id="p-number">Number to be added</strong><br>Issued: <span id="p-issue"></span><br><span id="p-date-label">Valid until</span>: <span id="p-valid">—</span></p></div></div>
           <div class="bill-block"><div><p class="doc-kicker">Prepared for</p><p class="bill-name" id="p-client">Client name</p><div class="bill-lines" id="p-bill-lines">Business name<br>Email and billing address</div></div><div><p class="doc-kicker">Prepared by</p><p class="bill-name">Archerline Services</p><div class="bill-lines">Digital marketing and creative services<br>Canada based · Working worldwide</div><div id="p-tax-id" class="bill-lines"></div></div></div>
-          <div><p class="doc-kicker" id="p-scope-label">Project scope</p><p class="scope-text" id="p-scope">Add a short description of the agreed work and deliverables.</p></div>
+          <div id="p-scope-wrap"><p class="doc-kicker" id="p-scope-label">Project scope</p><p class="scope-text" id="p-scope"></p></div>
           <table class="line-table"><thead><tr><th>Description</th><th>Qty</th><th>Rate</th><th>Total</th></tr></thead><tbody id="p-items"></tbody></table>
           <div class="totals"><div class="total-row"><span>Subtotal</span><strong id="p-subtotal"></strong></div><div class="total-row hidden" id="p-tax-row"><span id="p-tax-label">Tax</span><strong id="p-tax"></strong></div><div class="total-row final"><span id="p-total-label">Quote total</span><strong id="p-total"></strong></div></div>
-          <div class="doc-terms"><p class="doc-kicker">Terms and notes</p><p id="p-terms"></p></div>
+          <div class="doc-terms" id="p-terms-wrap"><p class="doc-kicker">Terms and notes</p><p id="p-terms"></p></div>
           <div class="doc-footer"><span>Thank you for considering Archerline Services.</span><span>Where Ambition Finds Its Direction</span></div>
         </article>
       </section>
@@ -91,14 +107,18 @@
       const details = [value('client-business') && value('client-business') !== value('client-name') ? value('client-business') : '', value('client-email'), value('client-phone'), value('client-address')].filter(Boolean);
       $('p-bill-lines').innerHTML = details.length ? details.map(safe).join('<br>') : 'Business name<br>Email and billing address';
       $('p-tax-id').textContent = value('tax-id') ? `GST/HST: ${value('tax-id')}` : '';
-      $('p-scope').textContent = value('scope') || 'Add a short description of the agreed work and deliverables.';
+      const scope = value('scope').trim();
+      $('p-scope-wrap').classList.toggle('hidden', !scope);
+      $('p-scope').textContent = scope;
       const lines = [...items.children].map((row) => ({description:row.querySelector('.item-description').value.trim(),qty:Number(row.querySelector('.item-qty').value || 0),rate:Number(row.querySelector('.item-rate').value || 0)}));
       const subtotal = lines.reduce((sum,line) => sum + line.qty * line.rate, 0);
       $('p-items').innerHTML = lines.map((line) => `<tr><td>${safe(line.description || 'Service description')}</td><td class="numeric">${safe(line.qty)}</td><td class="numeric">${money(line.rate)}</td><td class="numeric">${money(line.qty * line.rate)}</td></tr>`).join('');
       $('p-subtotal').textContent = money(subtotal);
       const tax = $('apply-tax').checked ? subtotal * Number($('tax-rate').value || 0) / 100 : 0;
       $('p-tax-row').classList.toggle('hidden', !$('apply-tax').checked); $('p-tax-label').textContent = `Tax (${Number($('tax-rate').value || 0)}%)`; $('p-tax').textContent = money(tax); $('p-total').textContent = money(subtotal + tax);
-      $('p-terms').textContent = value('terms') || 'Add payment and project terms before sending.';
+      const terms = value('terms').trim();
+      $('p-terms-wrap').classList.toggle('hidden', !terms);
+      $('p-terms').textContent = terms;
     }
     $('add-item').addEventListener('click', () => makeItem());
     $('apply-tax').addEventListener('change', () => { $('tax-rate').disabled = !$('apply-tax').checked; render(); });
