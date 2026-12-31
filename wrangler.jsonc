@@ -1,7 +1,15 @@
 {
   "name": "archerlineservices",
+  "main": "./worker.js",
   "compatibility_date": "2026-12-17",
   "assets": {
-    "directory": "./home"
-  }
+    "directory": "./home",
+    "binding": "ASSETS"
+  },
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "allowed_sender_addresses": ["website@forms.archerlineservices.com"]
+    }
+  ]
 }
