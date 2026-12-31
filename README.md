@@ -12,3 +12,9 @@ The destination inbox is stored as a Cloudflare Worker secret so it is not inclu
 4. Deploy this Worker configuration. Its `EMAIL` binding is limited to send from `website@forms.archerlineservices.com`; the recipient is selected from the secret at runtime.
 
 Cloudflare only accepts mail from a sender domain that is onboarded and active. Once the domain and destination are ready, submissions from the website are forwarded to the secret inbox and the visitor sees a success or retry message.
+
+## Private owner quote and invoice builder
+
+The owner document tool is served at `/owner/`. It lets the owner draft a quote or invoice and print or save it as a PDF. Draft fields stay in the browser tab and are not emailed or stored by this site.
+
+Before deploying any commit that adds or changes files under `home/owner/`, protect `archerlineservices.com/owner*` with a Cloudflare Access self-hosted application. Use an email one-time PIN and an Allow policy limited to the Archerline owner account. Verify the Access login gate before sharing the `/owner/` URL. The page's `noindex` metadata is for search engines and is not an access control.
