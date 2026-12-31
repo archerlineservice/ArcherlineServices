@@ -62,8 +62,8 @@ Currency and tax: Amounts are stated in the selected currency. Applicable taxes 
 
 Dates: The validity date above applies to quotes. The payment due date above applies to invoices.</textarea></label>
         </div>
-        <div class="button-row"><button class="button orange" id="print-document" type="button">Print / Save as PDF</button><button class="button secondary" id="clear-document" type="button">Clear draft</button></div>
-        <p class="fine-print">To create a PDF, choose “Save as PDF” in the print window. This tool does not email documents, collect payments or keep a document archive.</p>
+        <div class="button-row"><button class="button orange" id="print-document" type="button">Print / Save as PDF</button><button class="button secondary" id="email-customer" type="button">Review and send in Gmail</button><button class="button secondary" id="clear-document" type="button">Clear draft</button></div>
+        <p class="fine-print">The Gmail button opens a draft addressed to the client with the document details in the message. Review the account, recipient and content, then click Send in Gmail. It does not attach a PDF automatically; save the PDF above and attach it if you want the designed document. This tool does not collect payments or keep a document archive.</p>
       </section>
 
       <section class="preview-wrap" aria-label="Document preview">
@@ -124,6 +124,74 @@ Dates: The validity date above applies to quotes. The payment due date above app
     $('apply-tax').addEventListener('change', () => { $('tax-rate').disabled = !$('apply-tax').checked; render(); });
     document.querySelectorAll('.editor input,.editor select,.editor textarea').forEach((field) => field.addEventListener('input', render));
     $('print-document').addEventListener('click', () => window.print());
+    $('email-customer').addEventListener('click', () => {
+      const clientEmail = value('client-email');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clientEmail)) {
+        alert('Enter a valid client email address before opening the message.');
+        $('client-email').focus();
+        return;
+      }
+      const lines = [...items.children].map((row) => ({
+        description: row.querySelector('.item-description').value.trim(),
+        qty: Number(row.querySelector('.item-qty').value || 0),
+        rate: Number(row.querySelector('.item-rate').value || 0),
+      })).filter((line) => line.description);
+      if (!lines.length) {
+        alert('Add at least one service or deliverable before opening the message.');
+        return;
+      }
+
+      const invoice = $('doc-type').value === 'invoice';
+      const type = invoice ? 'Invoice' : 'Quote';
+      const recipientName = value('client-name') || value('client-business') || 'there';
+      const business = value('client-business');
+      const subtotal = lines.reduce((sum, line) => sum + line.qty * line.rate, 0);
+      const taxRate = Number($('tax-rate').value || 0);
+      const tax = $('apply-tax').checked ? subtotal * taxRate / 100 : 0;
+      const number = value('doc-number');
+      const serviceLines = lines.map((line) => `• ${line.description} — ${line.qty} × ${money(line.rate)} = ${money(line.qty * line.rate)}`);
+      const body = [
+        `Hello ${recipientName},`,
+        '',
+        `Please find your ${type.toLowerCase()} from Archerline Services below.`,
+        '',
+        `${type} number: ${number || 'Not assigned'}`,
+        `Issued: ${dateText('issue-date')}`,
+        `${invoice ? 'Payment due' : 'Valid until'}: ${dateText('valid-date')}`,
+        ...(business ? [`Business: ${business}`] : []),
+        '',
+        'Services and amounts:',
+        ...serviceLines,
+        '',
+        `Subtotal: ${money(subtotal)}`,
+        ...($('apply-tax').checked ? [`Tax (${taxRate}%): ${money(tax)}`] : []),
+        `${type} total: ${money(subtotal + tax)}`,
+        '',
+        'Scope and project notes:',
+        value('scope') || 'Please refer to the services and deliverables listed above.',
+        '',
+        'Terms and notes:',
+        value('terms') || 'Please reply if you have any questions about this document.',
+        '',
+        'Thank you,',
+        'Archerline Services',
+        '+1 (437) 755-6371',
+        'archerlineservices.com',
+      ].join('\n');
+      const subject = `Archerline Services | ${type}${number ? ` ${number}` : ''}${business ? ` for ${business}` : ''}`;
+      const compose = new URL('https://mail.google.com/mail/');
+      compose.searchParams.set('authuser', 'archerlineservice@gmail.com');
+      compose.searchParams.set('view', 'cm');
+      compose.searchParams.set('fs', '1');
+      compose.searchParams.set('to', clientEmail);
+      compose.searchParams.set('su', subject);
+      compose.searchParams.set('body', body);
+      const link = document.createElement('a');
+      link.href = compose.toString();
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.click();
+    });
     $('clear-document').addEventListener('click', () => { if (!confirm('Clear all quote or invoice details in this tab?')) return; document.querySelectorAll('.editor input,.editor textarea').forEach((field) => { if (field.type === 'checkbox') field.checked = false; else if (field.id === 'issue-date') field.value = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0,10); else if (field.id === 'tax-rate') field.value = '13'; else field.value = ''; }); $('doc-type').value = 'quote'; $('currency').value = 'CAD'; $('tax-rate').disabled = true; items.replaceChildren(); makeItem(); render(); });
     makeItem();
   </script>

@@ -15,6 +15,6 @@ Cloudflare only accepts mail from a sender domain that is onboarded and active. 
 
 ## Private owner quote and invoice builder
 
-The owner document tool is served at `/owner/`. It lets the owner draft a quote or invoice and print or save it as a PDF. Draft fields stay in the browser tab and are not emailed or stored by this site.
+The owner document tool is served at `/owner/`. It lets the owner draft a quote or invoice, print or save it as a PDF, and open a prefilled Gmail draft addressed to the client. The owner must review the sender, recipient, and contents and click Send in Gmail. The Gmail draft contains a text summary; the designed PDF is not attached automatically. Draft fields stay in the browser tab and are not stored by this site.
 
 Before deploying any commit that adds or changes files under `home/owner/`, protect `archerlineservices.com/owner*` with a Cloudflare Access self-hosted application. Use an email one-time PIN and an Allow policy limited to the Archerline owner account. Verify the Access login gate before sharing the `/owner/` URL. The page's `noindex` metadata is for search engines and is not an access control.
