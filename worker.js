@@ -37,6 +37,7 @@ export default {
         "Social media marketing and management",
         "Search engine optimization (SEO)",
         "Google Ads or Meta Ads",
+        "Business automation",
         "Creative content or branding",
         "Website or landing page",
         "Other",
